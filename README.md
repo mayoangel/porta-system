@@ -1,5 +1,3 @@
-Aquí tienes el código del README limpio, sin emojis, listo para copiar y pegar.Markdown# C5 Biometric Access Control System (PORTA)
-
 [![.NET](https://img.shields.io/badge/.NET-8.0-purple.svg)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF-blue.svg)]()
 [![MySQL](https://img.shields.io/badge/DB-MySQL%208.0-orange.svg)]()
@@ -55,7 +53,16 @@ graph LR
 
     style C fill:#f96,stroke:#333,stroke-width:2px,color:white
     style E fill:#4CAF50,stroke:#333,stroke-width:2px,color:white
-System ArchitectureThe project strictly follows Clean Architecture principles combined with MVVM for the WPF presentation layer. Dependencies flow inward, ensuring the Core domain logic remains independent of UI, Database, or Hardware drivers.Fragmento de códigoflowchart TB
+```
+
+---
+
+## System Architecture
+
+The project strictly follows Clean Architecture principles combined with MVVM for the WPF presentation layer. Dependencies flow inward, ensuring the Core domain logic remains independent of UI, Database, or Hardware drivers.
+
+```mermaid
+flowchart TB
     subgraph Presentation ["Presentation Layer"]
         API["ASP.NET Core API"]
         Desktop["WPF Desktop App (MVVM)"]
@@ -84,7 +91,14 @@ System ArchitectureThe project strictly follows Clean Architecture principles co
     style Core fill:#2563eb,color:#fff
     style Business fill:#3b82f6,color:#fff
     style Infrastructure fill:#60a5fa,color:#fff
-Module DependenciesVisualization of how the separate .NET projects reference each other:Fragmento de códigoflowchart LR
+```
+
+### Module Dependencies
+
+Visualization of how the separate .NET projects reference each other:
+
+```mermaid
+flowchart LR
     Desktop[Desktop.UI] --> Business
     Desktop --> Hardware
     API[Web.API] --> Business
@@ -93,7 +107,14 @@ Module DependenciesVisualization of how the separate .NET projects reference eac
     Business --> Core
     Data --> Core
     Hardware --> Core
-Project StructureEvidence of the codebase organization and naming conventions:BashC5_PORTA/
+```
+
+### Project Structure
+
+Evidence of the codebase organization and naming conventions:
+
+```bash
+C5_PORTA/
 ├── src/
 │   ├── C5.BiometricAccess.Core/          # Domain Entities & Interfaces (Zero Dependencies)
 │   ├── C5.BiometricAccess.Business/      # Business Logic & Service Implementations
@@ -106,7 +127,18 @@ Project StructureEvidence of the codebase organization and naming conventions:Ba
 ├── docs/                                 # Architecture diagrams
 └── third-party/
     └── biometric-sdks/                   # Native DLLs (MorphoKit.dll, PRLIB.dll)
-Core Workflows1. Biometric Enrollment ProcessHow a new employee is registered and their fingerprint digitized.Fragmento de códigosequenceDiagram
+```
+
+---
+
+## Core Workflows
+
+### 1. Biometric Enrollment Process
+
+How a new employee is registered and their fingerprint digitized.
+
+```mermaid
+sequenceDiagram
     participant U as User (UI)
     participant VM as EnrollmentViewModel
     participant S as BioService
@@ -123,7 +155,14 @@ Core Workflows1. Biometric Enrollment ProcessHow a new employee is registered an
     S->>DB: Encrypt & Save Template
     DB-->>S: Success
     S-->>VM: Update UI "Fingerprint Registered"
-2. Access Verification LogicThe flow when a user places their finger on a terminal at a gate.Fragmento de códigosequenceDiagram
+```
+
+### 2. Access Verification Logic
+
+The flow when a user places their finger on a terminal at a gate.
+
+```mermaid
+sequenceDiagram
     participant Sensor as MA520 Terminal
     participant S as AccessControlService
     participant Repo as TemplateRepository
@@ -145,4 +184,26 @@ Core Workflows1. Biometric Enrollment ProcessHow a new employee is registered an
         Perms-->>S: Access Denied
         S->>Log: Record "Unauthorized Attempt"
     end
-Tech StackCategoryTechnologyLanguageC# (.NET 8.0)Desktop UIWPF (Windows Presentation Foundation)ArchitectureClean Architecture + MVVM + Unit of WorkDatabaseMySQL 8.0 (Hosted on C5 VPN)ORMEntity Framework Core 8HardwareMorpho MSO1300 & MA520 (TCP/IP & USB)AuthorAngel David Mayo Ramos Lead Developer & Software Engineer LinkedIn | Email
+```
+
+---
+
+## Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Language | C# (.NET 8.0) |
+| Desktop UI | WPF (Windows Presentation Foundation) |
+| Architecture | Clean Architecture + MVVM + Unit of Work |
+| Database | MySQL 8.0 (Hosted on C5 VPN) |
+| ORM | Entity Framework Core 8 |
+| Hardware | Morpho MSO1300 & MA520 (TCP/IP & USB) |
+
+---
+
+## Author
+
+**Angel David Mayo Ramos**  
+Lead Developer & Software Engineer
+
+[LinkedIn](https://linkedin.com) | [Email](mailto:contact@example.com)
